@@ -31,4 +31,4 @@ if __name__ == '__main__':
     ast = Parser.from_tokens(tokens).parse();
     
     #   printing
-    print(ast)
+    print(ast.dump())
