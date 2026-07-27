@@ -1,0 +1,62 @@
+[
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "field",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "OrgProperty",
+        "kind": 6,
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "peekOfCode": "class OrgProperty:\n    key: str\n    value: str\n@dataclass(slots=True)\nclass OrgLogEntry:\n    raw: str\n@dataclass(slots=True)\nclass OrgHeadline:\n    level: int\n    keyword: str | None",
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgLogEntry",
+        "kind": 6,
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "peekOfCode": "class OrgLogEntry:\n    raw: str\n@dataclass(slots=True)\nclass OrgHeadline:\n    level: int\n    keyword: str | None\n    priority: str | None\n    title: str\n    tags: list[str] = field(default_factory=list)\n    properties: dict[str, str] = field(default_factory=dict)",
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgHeadline",
+        "kind": 6,
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "peekOfCode": "class OrgHeadline:\n    level: int\n    keyword: str | None\n    priority: str | None\n    title: str\n    tags: list[str] = field(default_factory=list)\n    properties: dict[str, str] = field(default_factory=dict)\n    planning: dict[str, str] = field(default_factory=dict)\n    logbook: list[OrgLogEntry] = field(default_factory=list)\n    body: list[str] = field(default_factory=list)",
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgDocument",
+        "kind": 6,
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "peekOfCode": "class OrgDocument:\n    path: Path\n    metadata: dict[str, str] = field(default_factory=dict)\n    headlines: list[OrgHeadline] = field(default_factory=list)",
+        "detail": "parser.ast",
+        "documentation": {}
+    }
+]
