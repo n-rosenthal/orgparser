@@ -4,6 +4,7 @@ import parser.ast
 from parser.lexer import Scanner
 from parser.lexer.token import Token
 from parser.lexer.lexer import Lexer
+from parser.parser.parser import Parser
 
 data: str = """#+TITLE: Projeto
 
@@ -24,11 +25,10 @@ if __name__ == '__main__':
     #   scanning
     lines = list(Scanner.from_text(data))
     
-    #   printing
-    for line in lines:
-        print(line)
-    
     tokens = Lexer.tokenize(source=lines);
     
-    for t in tokens:
-        print(t)
+    #   parsing
+    ast = Parser.from_tokens(tokens).parse();
+    
+    #   printing
+    print(ast)
