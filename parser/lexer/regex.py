@@ -29,18 +29,13 @@ HEADLINE_RE: Pattern[str] = re.compile(
     (?P<stars>\*+)
     \s+
 
-    (?:(?P<keyword>[A-Z][A-Z0-9_-]*)\s+)?
+    (?:(?P<keyword>[A-Z][A-Z0-9_-]+)\s+)?
 
-    (?:\[#(?P<priority>[A-Z])\]\s+)?
+    (?:\[\#(?P<priority>[A-Z])\]\s+)?
 
     (?P<title>.*?)
 
-    (?:
-        \s+
-        :
-        (?P<tags>[A-Za-z0-9_@#%:]+)
-        :
-    )?
+    (?:\s+:(?P<tags>[A-Za-z0-9_@#%:]+):)?
 
     $
     """,
