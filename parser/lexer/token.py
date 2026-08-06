@@ -3,11 +3,11 @@
 Definições de tokens produzidos pelo lexer.
 """
 
-__author__  = 'n-rosenthal'
-__version__ = '0.2'
-__date__    = '2026-08-06'
+__author__  = "n-rosenthal"
+__version__ = "0.2"
+__date__    = "2026-08-06"
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from parser.lexer.token_type import TokenType
@@ -39,15 +39,21 @@ class MetadataData:
     key: str
     value: str
 
-@dataclass(slots=True, frozen=True)
-class PlanningData:
-    """Payload para uma linha de planning (pode conter múltiplas entradas)."""
-    entries: dict[str, str]  # ex.: {"SCHEDULED": "<2026-08-10 Mon>"}
 
 @dataclass(slots=True, frozen=True)
 class PropertyData:
     key: str
     value: str
+
+
+@dataclass(slots=True, frozen=True)
+class PlanningData:
+    """
+    Payload para uma linha de planning. Uma única linha pode conter
+    múltiplas entradas, ex.: `SCHEDULED: <...> DEADLINE: <...>`.
+    """
+    entries: dict[str, str] = field(default_factory=dict)
+
 
 @dataclass(slots=True, frozen=True)
 class DrawerData:
@@ -63,13 +69,45 @@ class HeadlineData:
     tags: list[str]
 
 
+@dataclass(slots=True, frozen=True)
+class BlockData:
+    """Payload para `#+BEGIN_<name> ...` / `#+END_<name>`."""
+    name: str
+    arguments: str = ""
+
+
+@dataclass(slots=True, frozen=True)
+class ListItemData:
+    """Payload para um item de lista (`- foo`, `1. foo`, `+ [ ] foo`)."""
+    indent: int
+    bullet: str
+    checkbox: str | None
+    content: str
+
+
+@dataclass(slots=True, frozen=True)
+class TableRowData:
+    """
+    Payload para uma linha de tabela (`| a | b | c |`) ou separador
+    (`|---+---|`). `raw` preserva o texto original da linha para
+    separadores, já que sua estrutura (posição dos `+`) não é
+    reconstruível a partir de `cells` (vazio nesse caso).
+    """
+    cells: list[str]
+    is_separator: bool = False
+    raw: str = ""
+
+
 # Tokens
-type TokenValue = (
+TokenValue = (
     HeadlineData
     | MetadataData
     | PropertyData
     | PlanningData
     | DrawerData
+    | BlockData
+    | ListItemData
+    | TableRowData
     | str
     | None
 )

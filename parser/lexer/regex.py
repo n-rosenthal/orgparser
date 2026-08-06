@@ -3,7 +3,9 @@
 Expressões regulares utilizadas pelo lexer de documentos Org.
 """
 
-from __future__ import annotations
+__author__  = "n-rosenthal"
+__version__ = "0.2"
+__date__    = "2026-08-06"
 
 import re
 from re import Pattern
@@ -42,32 +44,6 @@ HEADLINE_RE: Pattern[str] = re.compile(
     re.VERBOSE,
 )
 
-# Planning line (validação da linha inteira — já existe)
-PLANNING_RE: Pattern[str] = re.compile(
-    r"""
-    ^
-    (?:
-        (?:SCHEDULED|DEADLINE|CLOSED):
-        \s*
-        <[^>]+>
-        \s*
-    )+
-    $
-    """,
-    re.VERBOSE,
-)
-
-# Planning entry (extração de cada par key/value dentro da linha)
-PLANNING_ENTRY_RE: Pattern[str] = re.compile(
-    r"""
-    (?P<key>SCHEDULED|DEADLINE|CLOSED)
-    :
-    \s*
-    (?P<value><[^>]+>)
-    """,
-    re.VERBOSE,
-)
-
 # Drawers
 DRAWER_BEGIN_RE: Pattern[str] = re.compile(
     r"""
@@ -99,7 +75,7 @@ PROPERTY_RE: Pattern[str] = re.compile(
     re.VERBOSE,
 )
 
-# Planning line
+# Planning line (validação da linha inteira: 1+ entradas SCHEDULED/DEADLINE/CLOSED)
 
 PLANNING_RE: Pattern[str] = re.compile(
     r"""
@@ -111,6 +87,18 @@ PLANNING_RE: Pattern[str] = re.compile(
         \s*
     )+
     $
+    """,
+    re.VERBOSE,
+)
+
+# Planning entry (extração de cada par key/value dentro de uma linha de planning)
+
+PLANNING_ENTRY_RE: Pattern[str] = re.compile(
+    r"""
+    (?P<key>SCHEDULED|DEADLINE|CLOSED)
+    :
+    \s*
+    (?P<value><[^>]+>)
     """,
     re.VERBOSE,
 )
@@ -133,6 +121,47 @@ END_BLOCK_RE: Pattern[str] = re.compile(
     ^
     \#\+END_
     (?P<name>[A-Za-z0-9_+-]+)
+    $
+    """,
+    re.VERBOSE,
+)
+
+# List items: "- foo", "+ foo", "12. foo", "3) foo", with optional checkbox "[ ]"/"[X]"/"[-]"
+
+LIST_ITEM_RE: Pattern[str] = re.compile(
+    r"""
+    ^
+    (?P<indent>[ \t]*)
+    (?P<bullet>[-+*]|\d+[.)])
+    \s+
+    (?:\[(?P<checkbox>[ Xx-])\]\s+)?
+    (?P<content>.*)
+    $
+    """,
+    re.VERBOSE,
+)
+
+# Table rows: "| a | b | c |" and separators "|---+---|"
+
+TABLE_ROW_RE: Pattern[str] = re.compile(
+    r"""
+    ^
+    [ \t]*
+    \|
+    (?P<body>.*)
+    \|
+    [ \t]*
+    $
+    """,
+    re.VERBOSE,
+)
+
+TABLE_SEPARATOR_RE: Pattern[str] = re.compile(
+    r"""
+    ^
+    [ \t]*
+    \|[-+]+\|?
+    [ \t]*
     $
     """,
     re.VERBOSE,
