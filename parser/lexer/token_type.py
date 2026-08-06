@@ -3,7 +3,12 @@
 Definições de tipos de token para o módulo `parser.lexer`.
 """
 
+__author__  = 'n-rosenthal'
+__version__ = '0.2'
+__date__    = '2026-08-06'
+
 from enum import Enum
+
 
 class TokenType(Enum):
     DOCUMENT_METADATA = "DOCUMENT_METADATA"

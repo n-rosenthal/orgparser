@@ -3,7 +3,7 @@
 from model.task import Task
 
 from parser.parser.token_stream import TokenStream
-from parser.ast                 import OrgDocument, OrgHeadline, OrgProperty, OrgLogEntry
+from parser.ast                 import OrgDocument, OrgHeadline, OrgDrawer
 
 
 #   === Parser ===

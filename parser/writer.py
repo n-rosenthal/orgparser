@@ -3,21 +3,20 @@
 from __future__ import annotations
 
 from pathlib import Path
+from abc import ABC, abstractmethod
 
-from parser.ast import OrgDocument, OrgHeadline
-
+from parser.ast import OrgDocument, OrgHeadline, OrgDrawer, OrgElement
 
 class Writer:
     """
     Serializa uma AST Org novamente para o formato Org.
-
         OrgDocument
-              │
-              ▼
-          Writer
-              │
-              ▼
-         texto Org
+            │
+            ▼
+        Writer
+            │
+            ▼
+        texto Org
     """
 
     # ------------------------------------------------------------------
@@ -94,7 +93,7 @@ class Writer:
         #
         # *** TODO [#A] Title :tag1:tag2:
         #
-        parts: list[str] = [
+        parts = [
             "*" * headline.level
         ]
 
@@ -114,36 +113,16 @@ class Writer:
         lines.append(" ".join(parts))
 
         #
-        # Planning lines
+        # Planning
         #
         for key, value in headline.planning.items():
             lines.append(f"{key}: {value}")
 
         #
-        # PROPERTIES drawer
+        # Drawers
         #
-        if headline.properties:
-
-            lines.append(":PROPERTIES:")
-
-            for key, value in headline.properties.items():
-                lines.append(
-                    f":{key}: {value}"
-                )
-
-            lines.append(":END:")
-
-        #
-        # LOGBOOK drawer
-        #
-        if headline.logbook:
-
-            lines.append(":LOGBOOK:")
-
-            for entry in headline.logbook:
-                lines.append(entry.raw)
-
-            lines.append(":END:")
+        for drawer in headline.drawers:
+            lines.extend(drawer.serialize())
 
         #
         # Body
@@ -151,7 +130,6 @@ class Writer:
         if headline.body:
 
             lines.append("")
-
             lines.extend(headline.body)
 
         #
@@ -165,3 +143,4 @@ class Writer:
             )
 
         return lines
+    

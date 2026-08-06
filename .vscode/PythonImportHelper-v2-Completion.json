@@ -1,5 +1,149 @@
 [
     {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "field",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "field",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
         "label": "dataclass",
         "importPath": "dataclasses",
         "description": "dataclasses",
@@ -21,6 +165,747 @@
         "description": "pathlib",
         "isExtraImport": true,
         "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "*",
+        "importPath": "parser.lexer.rules",
+        "description": "parser.lexer.rules",
+        "isExtraImport": true,
+        "detail": "parser.lexer.rules",
+        "documentation": {}
+    },
+    {
+        "label": "Scanner",
+        "importPath": "parser.lexer.scanner",
+        "description": "parser.lexer.scanner",
+        "isExtraImport": true,
+        "detail": "parser.lexer.scanner",
+        "documentation": {}
+    },
+    {
+        "label": "SourceLine",
+        "importPath": "parser.lexer.scanner",
+        "description": "parser.lexer.scanner",
+        "isExtraImport": true,
+        "detail": "parser.lexer.scanner",
+        "documentation": {}
+    },
+    {
+        "label": "SourceLine",
+        "importPath": "parser.lexer.scanner",
+        "description": "parser.lexer.scanner",
+        "isExtraImport": true,
+        "detail": "parser.lexer.scanner",
+        "documentation": {}
+    },
+    {
+        "label": "Token",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "TokenType",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "Span",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "Token",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "HeadlineData",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "PropertyData",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "DrawerData",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "Span",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "MetadataData",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "Token",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "Token",
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "Pattern",
+        "importPath": "re",
+        "description": "re",
+        "isExtraImport": true,
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "ABC",
+        "importPath": "abc",
+        "description": "abc",
+        "isExtraImport": true,
+        "detail": "abc",
+        "documentation": {}
+    },
+    {
+        "label": "abstractmethod",
+        "importPath": "abc",
+        "description": "abc",
+        "isExtraImport": true,
+        "detail": "abc",
+        "documentation": {}
+    },
+    {
+        "label": "TokenType",
+        "importPath": "parser.lexer.token_type",
+        "description": "parser.lexer.token_type",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token_type",
+        "documentation": {}
+    },
+    {
+        "label": "TokenType",
+        "importPath": "parser.lexer.token_type",
+        "description": "parser.lexer.token_type",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token_type",
+        "documentation": {}
+    },
+    {
+        "label": "TokenType",
+        "importPath": "parser.lexer.token_type",
+        "description": "parser.lexer.token_type",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token_type",
+        "documentation": {}
+    },
+    {
+        "label": "TokenType",
+        "importPath": "parser.lexer.token_type",
+        "description": "parser.lexer.token_type",
+        "isExtraImport": true,
+        "detail": "parser.lexer.token_type",
+        "documentation": {}
+    },
+    {
+        "label": "*",
+        "importPath": "parser.lexer.regex",
+        "description": "parser.lexer.regex",
+        "isExtraImport": true,
+        "detail": "parser.lexer.regex",
+        "documentation": {}
+    },
+    {
+        "label": "Iterator",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Generator",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "IllegalFileException",
+        "importPath": "parser.lexer.exceptions",
+        "description": "parser.lexer.exceptions",
+        "isExtraImport": true,
+        "detail": "parser.lexer.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
+        "label": "parser.ast",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgDocument",
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "isExtraImport": true,
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgHeadline",
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "isExtraImport": true,
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgDocument",
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "isExtraImport": true,
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgHeadline",
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "isExtraImport": true,
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgHeadline",
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "isExtraImport": true,
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgDocument",
+        "importPath": "parser.ast",
+        "description": "parser.ast",
+        "isExtraImport": true,
+        "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "TokenStream",
+        "importPath": "parser.parser.token_stream",
+        "description": "parser.parser.token_stream",
+        "isExtraImport": true,
+        "detail": "parser.parser.token_stream",
+        "documentation": {}
+    },
+    {
+        "label": "TokenStream",
+        "importPath": "parser.parser.token_stream",
+        "description": "parser.parser.token_stream",
+        "isExtraImport": true,
+        "detail": "parser.parser.token_stream",
+        "documentation": {}
+    },
+    {
+        "label": "Iterable",
+        "importPath": "collections.abc",
+        "description": "collections.abc",
+        "isExtraImport": true,
+        "detail": "collections.abc",
+        "documentation": {}
+    },
+    {
+        "label": "Iterator",
+        "importPath": "collections.abc",
+        "description": "collections.abc",
+        "isExtraImport": true,
+        "detail": "collections.abc",
+        "documentation": {}
+    },
+    {
+        "label": "Task",
+        "importPath": "model.task",
+        "description": "model.task",
+        "isExtraImport": true,
+        "detail": "model.task",
+        "documentation": {}
+    },
+    {
+        "label": "Task",
+        "importPath": "model.task",
+        "description": "model.task",
+        "isExtraImport": true,
+        "detail": "model.task",
+        "documentation": {}
+    },
+    {
+        "label": "Task",
+        "importPath": "model.task",
+        "description": "model.task",
+        "isExtraImport": true,
+        "detail": "model.task",
+        "documentation": {}
+    },
+    {
+        "label": "Task",
+        "importPath": "model.task",
+        "description": "model.task",
+        "isExtraImport": true,
+        "detail": "model.task",
+        "documentation": {}
+    },
+    {
+        "label": "Task",
+        "importPath": "model.task",
+        "description": "model.task",
+        "isExtraImport": true,
+        "detail": "model.task",
+        "documentation": {}
+    },
+    {
+        "label": "OrgVisitor",
+        "importPath": "parser.visitor",
+        "description": "parser.visitor",
+        "isExtraImport": true,
+        "detail": "parser.visitor",
+        "documentation": {}
+    },
+    {
+        "label": "sqlite3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sqlite3",
+        "description": "sqlite3",
+        "detail": "sqlite3",
+        "documentation": {}
+    },
+    {
+        "label": "Differ",
+        "importPath": "sync.differ",
+        "description": "sync.differ",
+        "isExtraImport": true,
+        "detail": "sync.differ",
+        "documentation": {}
+    },
+    {
+        "label": "Scanner",
+        "importPath": "parser.lexer",
+        "description": "parser.lexer",
+        "isExtraImport": true,
+        "detail": "parser.lexer",
+        "documentation": {}
+    },
+    {
+        "label": "Lexer",
+        "importPath": "parser.lexer.lexer",
+        "description": "parser.lexer.lexer",
+        "isExtraImport": true,
+        "detail": "parser.lexer.lexer",
+        "documentation": {}
+    },
+    {
+        "label": "Parser",
+        "importPath": "parser.parser.parser",
+        "description": "parser.parser.parser",
+        "isExtraImport": true,
+        "detail": "parser.parser.parser",
+        "documentation": {}
+    },
+    {
+        "label": "Parser",
+        "importPath": "parser.parser.parser",
+        "description": "parser.parser.parser",
+        "isExtraImport": true,
+        "detail": "parser.parser.parser",
+        "documentation": {}
+    },
+    {
+        "label": "Synchronizer",
+        "importPath": "sync.synchronizer",
+        "description": "sync.synchronizer",
+        "isExtraImport": true,
+        "detail": "sync.synchronizer",
+        "documentation": {}
+    },
+    {
+        "label": "TaskRepository",
+        "importPath": "sync.repository",
+        "description": "sync.repository",
+        "isExtraImport": true,
+        "detail": "sync.repository",
+        "documentation": {}
+    },
+    {
+        "label": "TaskExtractor",
+        "importPath": "sync.extractor",
+        "description": "sync.extractor",
+        "isExtraImport": true,
+        "detail": "sync.extractor",
+        "documentation": {}
+    },
+    {
+        "label": "OrgDocument",
+        "importPath": "parser.ast                ",
+        "description": "parser.ast                ",
+        "isExtraImport": true,
+        "detail": "parser.ast                ",
+        "documentation": {}
+    },
+    {
+        "label": "OrgHeadline",
+        "importPath": "parser.ast                ",
+        "description": "parser.ast                ",
+        "isExtraImport": true,
+        "detail": "parser.ast                ",
+        "documentation": {}
+    },
+    {
+        "label": "OrgProperty",
+        "importPath": "parser.ast                ",
+        "description": "parser.ast                ",
+        "isExtraImport": true,
+        "detail": "parser.ast                ",
+        "documentation": {}
+    },
+    {
+        "label": "OrgLogEntry",
+        "importPath": "parser.ast                ",
+        "description": "parser.ast                ",
+        "isExtraImport": true,
+        "detail": "parser.ast                ",
+        "documentation": {}
+    },
+    {
+        "label": "Task",
+        "kind": 6,
+        "importPath": "model.task",
+        "description": "model.task",
+        "peekOfCode": "class Task:\n    \"\"\"Representação de uma tarefa Org.\"\"\"\n    id: str | None\n    path: Path\n    title: str\n    keyword: str | None\n    priority: str | None\n    tags: list[str] = field(default_factory=list)\n    properties: dict[str, str] = field(default_factory=dict)\n    body: str = \"\"",
+        "detail": "model.task",
+        "documentation": {}
+    },
+    {
+        "label": "LexerException",
+        "kind": 6,
+        "importPath": "parser.lexer.exceptions",
+        "description": "parser.lexer.exceptions",
+        "peekOfCode": "class LexerException(Exception):\n    \"\"\"Exceção geral para o módulo `parser.lexer`.\"\"\"\n    pass\nclass ScannerException(Exception):\n    \"\"\"Exceções produzidas pelo scanner.\"\"\"\n    pass\nclass IllegalFileException(ScannerException):\n    \"\"\"Exceção para arquivos ilegais. `IllegalFileException` ocorre se\n        1. o caminho do arquivo passado ao Scanner for a string vazia;\n        2. o caminho do arquivo passado ao Scanner for nulo;",
+        "detail": "parser.lexer.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "ScannerException",
+        "kind": 6,
+        "importPath": "parser.lexer.exceptions",
+        "description": "parser.lexer.exceptions",
+        "peekOfCode": "class ScannerException(Exception):\n    \"\"\"Exceções produzidas pelo scanner.\"\"\"\n    pass\nclass IllegalFileException(ScannerException):\n    \"\"\"Exceção para arquivos ilegais. `IllegalFileException` ocorre se\n        1. o caminho do arquivo passado ao Scanner for a string vazia;\n        2. o caminho do arquivo passado ao Scanner for nulo;\n        3. o arquivo é vazio;\n        4. o arquivo não pode ser aberto;\n        5. o arquivo não pode ser fechado;",
+        "detail": "parser.lexer.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "IllegalFileException",
+        "kind": 6,
+        "importPath": "parser.lexer.exceptions",
+        "description": "parser.lexer.exceptions",
+        "peekOfCode": "class IllegalFileException(ScannerException):\n    \"\"\"Exceção para arquivos ilegais. `IllegalFileException` ocorre se\n        1. o caminho do arquivo passado ao Scanner for a string vazia;\n        2. o caminho do arquivo passado ao Scanner for nulo;\n        3. o arquivo é vazio;\n        4. o arquivo não pode ser aberto;\n        5. o arquivo não pode ser fechado;\n        6. o arquivo não pode ser lido;\n        7. o arquivo não pode ser escrito;\"\"\"\n    def __init__(self, file: str, message: str):",
+        "detail": "parser.lexer.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "Lexer",
+        "kind": 6,
+        "importPath": "parser.lexer.lexer",
+        "description": "parser.lexer.lexer",
+        "peekOfCode": "class Lexer:\n    \"\"\"Lexer para transformação de lexemas em tokens.\"\"\"\n    RULES = [\n        MetadataRule(),\n        HeadlineRule(),\n        DrawerRule(),\n        PropertyRule(),\n    ]\n    def __call__(self, source: list[SourceLine]):\n        return self.tokenize(source);",
+        "detail": "parser.lexer.lexer",
+        "documentation": {}
+    },
+    {
+        "label": "LexerRule",
+        "kind": 6,
+        "importPath": "parser.lexer.rules",
+        "description": "parser.lexer.rules",
+        "peekOfCode": "class LexerRule(ABC):\n    \"\"\"Classe base para regras léxicas.\"\"\"\n    priority: int = 100\n    def __call__(self, line: SourceLine) -> Token | None:\n        return self.match(line)\n    @abstractmethod\n    def match(self, line: SourceLine) -> Token | None:\n        \"\"\"Aplica uma regra léxica sobre uma linha.\"\"\"\n        raise NotImplementedError\nclass MetadataRule(LexerRule):",
+        "detail": "parser.lexer.rules",
+        "documentation": {}
+    },
+    {
+        "label": "MetadataRule",
+        "kind": 6,
+        "importPath": "parser.lexer.rules",
+        "description": "parser.lexer.rules",
+        "peekOfCode": "class MetadataRule(LexerRule):\n    def match(self, line: SourceLine) -> Token | None:\n        \"\"\"Aplica a regra léxica `Metadata` sobre uma linha.\"\"\"\n        #   se houver alguma propriedade do tipo '#+KEY: VALUE'\n        if m := DOCUMENT_METADATA_RE.match(line.text):\n            #   construa um token de metadata da propriedade\n            return Token(\n                #   tipo de token `METADATA`\n                type=TokenType.DOCUMENT_METADATA,\n                #   par (nome da propriedade, valor)",
+        "detail": "parser.lexer.rules",
+        "documentation": {}
+    },
+    {
+        "label": "HeadlineRule",
+        "kind": 6,
+        "importPath": "parser.lexer.rules",
+        "description": "parser.lexer.rules",
+        "peekOfCode": "class HeadlineRule(LexerRule):\n    \"\"\"Aplica a regra léxica `Headline` sobre uma linha.\"\"\"\n    def match(self, line: SourceLine) -> Token | None:\n        #   se houver uma headline\n        match = HEADLINE_RE.match(line.text)\n        #   [se nenhuma headline foi encontrada]\n        if match is None:\n            return None\n        #   inicializa lista de tags\n        tags = []",
+        "detail": "parser.lexer.rules",
+        "documentation": {}
+    },
+    {
+        "label": "DrawerRule",
+        "kind": 6,
+        "importPath": "parser.lexer.rules",
+        "description": "parser.lexer.rules",
+        "peekOfCode": "class DrawerRule(LexerRule):\n    def match(self, line: SourceLine):\n        if DRAWER_END_RE.match(line.text):\n            return Token(\n                TokenType.DRAWER_END,\n                span=line_span(line),\n            )\n        match = DRAWER_BEGIN_RE.match(line.text)\n        if match is None:\n            return None",
+        "detail": "parser.lexer.rules",
+        "documentation": {}
+    },
+    {
+        "label": "PropertyRule",
+        "kind": 6,
+        "importPath": "parser.lexer.rules",
+        "description": "parser.lexer.rules",
+        "peekOfCode": "class PropertyRule(LexerRule):\n    def match(self, line: SourceLine):\n        match = PROPERTY_RE.match(line.text)\n        if match is None:\n            return None\n        return Token(\n            type=TokenType.PROPERTY,\n            value=PropertyData(\n                key=match.group(\"key\"),\n                value=match.group(\"value\"),",
+        "detail": "parser.lexer.rules",
+        "documentation": {}
+    },
+    {
+        "label": "TextRule",
+        "kind": 6,
+        "importPath": "parser.lexer.rules",
+        "description": "parser.lexer.rules",
+        "peekOfCode": "class TextRule(LexerRule):\n    def match(self, line: SourceLine):\n        return Token(\n            type=TokenType.TEXT,\n            value=line.text,\n            span=line_span(line),\n        )",
+        "detail": "parser.lexer.rules",
+        "documentation": {}
+    },
+    {
+        "label": "line_span",
+        "kind": 2,
+        "importPath": "parser.lexer.rules",
+        "description": "parser.lexer.rules",
+        "peekOfCode": "def line_span(line: SourceLine) -> Span:\n    \"\"\"Retorna o span correspondente à linha inteira.\"\"\"\n    return Span(\n        line=line.number,\n        column=1,\n        end_line=line.number,\n        end_column=len(line.text) + 1,\n    )\nclass LexerRule(ABC):\n    \"\"\"Classe base para regras léxicas.\"\"\"",
+        "detail": "parser.lexer.rules",
+        "documentation": {}
+    },
+    {
+        "label": "SourceLine",
+        "kind": 6,
+        "importPath": "parser.lexer.scanner",
+        "description": "parser.lexer.scanner",
+        "peekOfCode": "class SourceLine:\n    \"\"\"Representa uma linha no documento-fonte (~.org~) de entrada.\"\"\"\n    #   número da linha\n    number: int\n    #   texto da linha\n    text: str\nclass Scanner:\n    \"\"\"Scanner para documentos ~.org~.\"\"\"\n    @classmethod\n    def from_text(cls, text: str) -> Iterator[SourceLine]:",
+        "detail": "parser.lexer.scanner",
+        "documentation": {}
+    },
+    {
+        "label": "Scanner",
+        "kind": 6,
+        "importPath": "parser.lexer.scanner",
+        "description": "parser.lexer.scanner",
+        "peekOfCode": "class Scanner:\n    \"\"\"Scanner para documentos ~.org~.\"\"\"\n    @classmethod\n    def from_text(cls, text: str) -> Iterator[SourceLine]:\n        \"\"\"Dado o conteúdo de um documento ~.org~, produz um iterador sobre linhas do documento, se o documento for bem formado.\n        Args:\n            text (str): Conteúdo de um documento ~.org~\n        Yields:\n            Iterator[SourceLine]: Iterador sobre as linhas do documento\n        Raises:",
+        "detail": "parser.lexer.scanner",
+        "documentation": {}
+    },
+    {
+        "label": "Span",
+        "kind": 6,
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "peekOfCode": "class Span:\n    \"\"\"Intervalo ocupado por um token no documento fonte.\"\"\"\n    line: int\n    column: int\n    end_line: int\n    end_column: int\n    def __str__(self) -> str:\n        return (\n            f\"{self.line}:{self.column}\"\n            f\"-{self.end_line}:{self.end_column}\"",
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "MetadataData",
+        "kind": 6,
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "peekOfCode": "class MetadataData:\n    key: str\n    value: str\n@dataclass(slots=True, frozen=True)\nclass PropertyData:\n    key: str\n    value: str\n@dataclass(slots=True, frozen=True)\nclass DrawerData:\n    name: str",
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "PropertyData",
+        "kind": 6,
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "peekOfCode": "class PropertyData:\n    key: str\n    value: str\n@dataclass(slots=True, frozen=True)\nclass DrawerData:\n    name: str\n@dataclass(slots=True, frozen=True)\nclass HeadlineData:\n    level: int\n    keyword: str | None",
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "DrawerData",
+        "kind": 6,
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "peekOfCode": "class DrawerData:\n    name: str\n@dataclass(slots=True, frozen=True)\nclass HeadlineData:\n    level: int\n    keyword: str | None\n    priority: str | None\n    title: str\n    tags: list[str]\n# Tokens",
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "HeadlineData",
+        "kind": 6,
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "peekOfCode": "class HeadlineData:\n    level: int\n    keyword: str | None\n    priority: str | None\n    title: str\n    tags: list[str]\n# Tokens\nTokenValue = (\n    HeadlineData\n    | MetadataData",
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "Token",
+        "kind": 6,
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "peekOfCode": "class Token:\n    \"\"\"Token produzido por um lexer a partir de um iterador de linhas de um documento ~.org~ fonte.\"\"\"\n    type:   TokenType\n    value:  TokenValue = None\n    span:   Span | None = None",
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "TokenValue",
+        "kind": 5,
+        "importPath": "parser.lexer.token",
+        "description": "parser.lexer.token",
+        "peekOfCode": "TokenValue = (\n    HeadlineData\n    | MetadataData\n    | PropertyData\n    | DrawerData\n    | str\n    | None\n)\n\"\"\"Valor que pode ser assumido pelo conteúdo de um Token.\"\"\"\n@dataclass(slots=True, frozen=True)",
+        "detail": "parser.lexer.token",
+        "documentation": {}
+    },
+    {
+        "label": "TokenType",
+        "kind": 6,
+        "importPath": "parser.lexer.token_type",
+        "description": "parser.lexer.token_type",
+        "peekOfCode": "class TokenType(Enum):\n    DOCUMENT_METADATA = \"DOCUMENT_METADATA\"\n    HEADLINE = \"HEADLINE\"\n    PLANNING = \"PLANNING\"\n    DRAWER_BEGIN = \"DRAWER_BEGIN\"\n    DRAWER_END   = \"DRAWER_END\"\n    PROPERTY = \"PROPERTY\"\n    BLOCK_BEGIN = \"BLOCK_BEGIN\"\n    BLOCK_END   = \"BLOCK_END\"\n    LIST_ITEM = \"LIST_ITEM\"",
+        "detail": "parser.lexer.token_type",
+        "documentation": {}
+    },
+    {
+        "label": "ParserError",
+        "kind": 6,
+        "importPath": "parser.parser.parser",
+        "description": "parser.parser.parser",
+        "peekOfCode": "class ParserError(Exception):\n    \"\"\"Erro durante o parsing.\"\"\"\nclass Parser:\n    \"\"\"Parser de documentos Org.\"\"\"\n    def __init__(self, stream: TokenStream, path: Path | None = None):\n        self.stream = stream\n        self.document = OrgDocument(\n            path=path or Path(\"<memory>\")\n        )\n        # Pilha de headlines abertas",
+        "detail": "parser.parser.parser",
+        "documentation": {}
+    },
+    {
+        "label": "Parser",
+        "kind": 6,
+        "importPath": "parser.parser.parser",
+        "description": "parser.parser.parser",
+        "peekOfCode": "class Parser:\n    \"\"\"Parser de documentos Org.\"\"\"\n    def __init__(self, stream: TokenStream, path: Path | None = None):\n        self.stream = stream\n        self.document = OrgDocument(\n            path=path or Path(\"<memory>\")\n        )\n        # Pilha de headlines abertas\n        self.stack: list[OrgHeadline] = []\n        # Headline corrente",
+        "detail": "parser.parser.parser",
+        "documentation": {}
+    },
+    {
+        "label": "ParserError",
+        "kind": 6,
+        "importPath": "parser.parser.token_stream",
+        "description": "parser.parser.token_stream",
+        "peekOfCode": "class ParserError(Exception):\n    pass\nclass TokenStream:\n    \"\"\"Fluxo de tokens consumido pelo parser.\"\"\"\n    def __init__(self, tokens: Iterable[Token]):\n        self._iterator: Iterator[Token] = iter(tokens)\n        self._current: Token | None = None\n        self._advance()\n    def _advance(self) -> None:\n        \"\"\"Lê o próximo token do iterador.\"\"\"",
+        "detail": "parser.parser.token_stream",
+        "documentation": {}
+    },
+    {
+        "label": "TokenStream",
+        "kind": 6,
+        "importPath": "parser.parser.token_stream",
+        "description": "parser.parser.token_stream",
+        "peekOfCode": "class TokenStream:\n    \"\"\"Fluxo de tokens consumido pelo parser.\"\"\"\n    def __init__(self, tokens: Iterable[Token]):\n        self._iterator: Iterator[Token] = iter(tokens)\n        self._current: Token | None = None\n        self._advance()\n    def _advance(self) -> None:\n        \"\"\"Lê o próximo token do iterador.\"\"\"\n        try:\n            self._current = next(self._iterator)",
+        "detail": "parser.parser.token_stream",
         "documentation": {}
     },
     {
@@ -55,8 +940,80 @@
         "kind": 6,
         "importPath": "parser.ast",
         "description": "parser.ast",
-        "peekOfCode": "class OrgDocument:\n    path: Path\n    metadata: dict[str, str] = field(default_factory=dict)\n    headlines: list[OrgHeadline] = field(default_factory=list)",
+        "peekOfCode": "class OrgDocument:\n    path: Path\n    metadata: dict[str, str] = field(default_factory=dict)\n    headlines: list[OrgHeadline] = field(default_factory=list)\n    # ------------------------------------------------------------------\n    # Traversal\n    # ------------------------------------------------------------------\n    def walk(self) -> Generator[OrgHeadline, None, None]:\n        \"\"\"Percorre todas as headlines do documento.\"\"\"\n        for headline in self.headlines:",
         "detail": "parser.ast",
+        "documentation": {}
+    },
+    {
+        "label": "OrgVisitor",
+        "kind": 6,
+        "importPath": "parser.visitor",
+        "description": "parser.visitor",
+        "peekOfCode": "class OrgVisitor:\n    \"\"\"\n    Visitor genérico para a AST.\n    \"\"\"\n    def visit(self, node):\n        if isinstance(node, OrgDocument):\n            return self.visit_document(node)\n        if isinstance(node, OrgHeadline):\n            return self.visit_headline(node)\n        raise TypeError(type(node))",
+        "detail": "parser.visitor",
+        "documentation": {}
+    },
+    {
+        "label": "ModifiedTask",
+        "kind": 6,
+        "importPath": "sync.differ",
+        "description": "sync.differ",
+        "peekOfCode": "class ModifiedTask:\n    \"\"\"Representa uma alteração em uma tarefa.\"\"\"\n    old: Task\n    new: Task\n@dataclass(slots=True)\nclass Diff:\n    \"\"\"Resultado da comparação entre dois conjuntos de tarefas.\"\"\"\n    added: list[Task] = field(default_factory=list)\n    removed: list[Task] = field(default_factory=list)\n    modified: list[ModifiedTask] = field(default_factory=list)",
+        "detail": "sync.differ",
+        "documentation": {}
+    },
+    {
+        "label": "Diff",
+        "kind": 6,
+        "importPath": "sync.differ",
+        "description": "sync.differ",
+        "peekOfCode": "class Diff:\n    \"\"\"Resultado da comparação entre dois conjuntos de tarefas.\"\"\"\n    added: list[Task] = field(default_factory=list)\n    removed: list[Task] = field(default_factory=list)\n    modified: list[ModifiedTask] = field(default_factory=list)\n    unchanged: list[Task] = field(default_factory=list)\n    @property\n    def is_empty(self) -> bool:\n        return (\n            not self.added",
+        "detail": "sync.differ",
+        "documentation": {}
+    },
+    {
+        "label": "Differ",
+        "kind": 6,
+        "importPath": "sync.differ",
+        "description": "sync.differ",
+        "peekOfCode": "class Differ:\n    \"\"\"Compara duas coleções de Task.\"\"\"\n    @staticmethod\n    def compare(\n        old_tasks: list[Task],\n        new_tasks: list[Task],\n    ) -> Diff:\n        diff = Diff()\n        old = {\n            task.id: task",
+        "detail": "sync.differ",
+        "documentation": {}
+    },
+    {
+        "label": "TaskExtractor",
+        "kind": 6,
+        "importPath": "sync.extractor",
+        "description": "sync.extractor",
+        "peekOfCode": "class TaskExtractor(OrgVisitor):\n    \"\"\"\n    Extrai objetos Task a partir da AST.\n    \"\"\"\n    def __init__(self):\n        self.tasks: list[Task] = []\n    @classmethod\n    def extract(cls, document: OrgDocument):\n        extractor = cls()\n        extractor.visit(document)",
+        "detail": "sync.extractor",
+        "documentation": {}
+    },
+    {
+        "label": "document_path",
+        "kind": 2,
+        "importPath": "sync.extractor",
+        "description": "sync.extractor",
+        "peekOfCode": "def document_path(headline: OrgHeadline):\n    \"\"\"\n    Retorna o caminho do documento.\n    Será substituído futuramente quando\n    a AST conhecer o documento raiz.\n    \"\"\"\n    from pathlib import Path\n    return Path(\"<memory>\")",
+        "detail": "sync.extractor",
+        "documentation": {}
+    },
+    {
+        "label": "TaskRepository",
+        "kind": 6,
+        "importPath": "sync.repository",
+        "description": "sync.repository",
+        "peekOfCode": "class TaskRepository:\n    def __init__(self, database: str):\n        self.connection = sqlite3.connect(database)\n        self.connection.row_factory = sqlite3.Row\n        self.create_schema()\n    def create_schema(self):\n        self.connection.execute(\n            \"\"\"\n            CREATE TABLE IF NOT EXISTS tasks (\n                id TEXT PRIMARY KEY,",
+        "detail": "sync.repository",
+        "documentation": {}
+    },
+    {
+        "label": "Synchronizer",
+        "kind": 6,
+        "importPath": "sync.synchronizer",
+        "description": "sync.synchronizer",
+        "peekOfCode": "class Synchronizer:\n    def __init__(self, repository):\n        self.repository = repository\n    def synchronize(self, tasks):\n        previous = self.repository.load_all()\n        diff = Differ.compare(\n            previous,\n            tasks,\n        )\n        for task in diff.added:",
+        "detail": "sync.synchronizer",
         "documentation": {}
     }
 ]

@@ -7,7 +7,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from parser.ast import OrgDocument, OrgHeadline
+from parser.ast import (
+    OrgDocument,
+    OrgDrawer,
+    OrgHeadline,
+)
 from parser.lexer.token_type import TokenType
 from parser.parser.token_stream import TokenStream
 
@@ -19,7 +23,11 @@ class ParserError(Exception):
 class Parser:
     """Parser de documentos Org."""
 
-    def __init__(self, stream: TokenStream, path: Path | None = None):
+    def __init__(
+        self,
+        stream: TokenStream,
+        path: Path | None = None,
+    ):
         self.stream = stream
 
         self.document = OrgDocument(
@@ -29,39 +37,34 @@ class Parser:
         # Pilha de headlines abertas
         self.stack: list[OrgHeadline] = []
 
-        # Headline corrente
+        # Headline atual
         self.current: OrgHeadline | None = None
 
-    # ------------------------------------------------------------------
     # Factories
-    # ------------------------------------------------------------------
-
     @classmethod
     def from_tokens(
         cls,
         tokens,
         path: Path | None = None,
     ) -> "Parser":
-        return cls(TokenStream(tokens), path)
+        return cls(
+            TokenStream(tokens),
+            path,
+        )
 
-    # ------------------------------------------------------------------
     # Helpers
-    # ------------------------------------------------------------------
-
     @property
     def current_headline(self) -> OrgHeadline:
+
         if self.current is None:
             raise ParserError(
                 "Operation requires an active headline."
             )
 
         return self.current
-
-    # ------------------------------------------------------------------
+    
     # Entry point
-    # ------------------------------------------------------------------
-
-    def parse(self) -> OrgDocument:
+    def parse(self, strict_mode: bool = False) -> OrgDocument:
 
         while not self.stream.eof():
 
@@ -77,6 +80,9 @@ class Parser:
 
                 case TokenType.HEADLINE:
                     self.parse_headline()
+                    
+                case TokenType.PLANNING:
+                    self.parse_planning()
 
                 case TokenType.DRAWER_BEGIN:
                     self.parse_drawer()
@@ -85,9 +91,13 @@ class Parser:
                     self.parse_text()
 
                 case _:
+                    if strict_mode:
+                        raise ParserError(f"Token inesperado: {token.type} @ linha {token.span.line}")
                     self.stream.next()
 
-        # Fecha todas as headlines restantes
+        #
+        # Fecha todas as headlines restantes.
+        #
         eof = self.stream.peek()
 
         eof_line = (
@@ -97,6 +107,7 @@ class Parser:
         )
 
         while self.stack:
+
             headline = self.stack.pop()
 
             if headline.line_end == 0:
@@ -116,7 +127,11 @@ class Parser:
 
         data = token.value
 
-        self.document.metadata[data.key] = data.value
+        self.document.metadata[
+            data.key
+        ] = data.value
+
+    # ------------------------------------------------------------------
 
     def parse_headline(self) -> None:
 
@@ -136,18 +151,21 @@ class Parser:
         )
 
         #
-        # Fecha todas as headlines cujo nível é
-        # maior ou igual ao da nova headline.
+        # Fecha todas as headlines abertas com
+        # nível maior ou igual ao da nova.
         #
         while (
             self.stack
             and
             self.stack[-1].level >= headline.level
         ):
+
             finished = self.stack.pop()
 
             if finished.line_end == 0:
-                finished.line_end = token.span.line - 1
+                finished.line_end = (
+                    token.span.line - 1
+                )
 
         #
         # Descobre o pai.
@@ -162,14 +180,29 @@ class Parser:
 
         else:
 
-            self.document.headlines.append(headline)
+            self.document.headlines.append(
+                headline
+            )
 
-        #
-        # Nova headline torna-se corrente.
-        #
         self.stack.append(headline)
+
         self.current = headline
 
+    # ------------------------------------------------------------------
+    def parse_planning(self) -> None:
+
+        if self.current is None:
+            raise ParserError(
+                "Planning line outside a headline."
+            )
+
+        token = self.stream.expect(
+            TokenType.PLANNING
+        )
+
+        self.current.planning.update(token.value.entries)
+        
+    # ------------------------------------------------------------------
     def parse_drawer(self) -> None:
 
         if self.current is None:
@@ -181,38 +214,55 @@ class Parser:
             TokenType.DRAWER_BEGIN
         )
 
-        drawer = begin.value.name.upper()
+        drawer = OrgDrawer(
+            name=begin.value.name.upper()
+        )
 
         while (
             not self.stream.eof()
             and
-            not self.stream.check(TokenType.DRAWER_END)
+            not self.stream.check(
+                TokenType.DRAWER_END
+            )
         ):
 
-            if self.stream.check(TokenType.PROPERTY):
+            #
+            # Structured drawer entries
+            # (e.g. :ID: foo)
+            #
+            if self.stream.check(
+                TokenType.PROPERTY
+            ):
 
                 token = self.stream.next()
 
                 data = token.value
 
-                #
-                # Por enquanto apenas PROPERTIES
-                #
-                if drawer == "PROPERTIES":
-                    self.current.properties[data.key] = data.value
+                drawer.metadata[
+                    data.key.upper()
+                ] = data.value
 
                 continue
 
             #
-            # Futuramente:
+            # Raw textual content.
             #
-            # LOGBOOK
-            # CLOCK
-            # etc.
-            #
-            self.stream.next()
+            token = self.stream.next()
 
-        self.stream.expect(TokenType.DRAWER_END)
+            if token.type is TokenType.TEXT:
+                drawer.content.append(
+                    token.value
+                )
+
+        self.stream.expect(
+            TokenType.DRAWER_END
+        )
+
+        self.current.drawers.append(
+            drawer
+        )
+
+    # ------------------------------------------------------------------
 
     def parse_text(self) -> None:
 
@@ -221,8 +271,7 @@ class Parser:
         )
 
         #
-        # Texto antes da primeira headline é
-        # ignorado.
+        # Texto antes da primeira headline.
         #
         if self.current is None:
             return
@@ -233,4 +282,6 @@ class Parser:
         if not token.value.strip():
             return
 
-        self.current.body.append(token.value)
+        self.current.body.append(
+            token.value
+        )

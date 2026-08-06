@@ -12,6 +12,7 @@ class Lexer:
     RULES = [
         MetadataRule(),
         HeadlineRule(),
+        PlanningRule(),
         DrawerRule(),
         PropertyRule(),
     ]

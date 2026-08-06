@@ -1,23 +1,18 @@
-"""Definições de exceções para o módulo `parser.lexer`."""
+"""parser/lexer/exceptions.py
 
-class LexerException(Exception):
-    """Exceção geral para o módulo `parser.lexer`."""
-    pass
+Exceções levantadas pelo pipeline de lexing/scanning.
+"""
 
-class ScannerException(Exception):
-    """Exceções produzidas pelo scanner."""
-    pass
+from __future__ import annotations
 
-class IllegalFileException(ScannerException):
-    """Exceção para arquivos ilegais. `IllegalFileException` ocorre se
-        1. o caminho do arquivo passado ao Scanner for a string vazia;
-        2. o caminho do arquivo passado ao Scanner for nulo;
-        3. o arquivo é vazio;
-        4. o arquivo não pode ser aberto;
-        5. o arquivo não pode ser fechado;
-        6. o arquivo não pode ser lido;
-        7. o arquivo não pode ser escrito;"""
+
+class IllegalFileException(Exception):
+    """Levantada quando um arquivo-fonte não pode ser lido ou é inválido."""
+
     def __init__(self, file: str, message: str):
         self.file = file
-        
-        super().__init__(file)
+        self.message = message
+        super().__init__(message)
+
+    def __str__(self) -> str:
+        return self.message

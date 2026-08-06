@@ -7,8 +7,10 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from parser.lexer.scanner import SourceLine
-from parser.lexer.token import Token, HeadlineData, PropertyData, DrawerData, Span, MetadataData
-
+from parser.lexer.token import (
+    Token, HeadlineData, PropertyData, DrawerData,
+    Span, MetadataData, PlanningData,
+)
 from parser.lexer.token_type import TokenType
 
 from parser.lexer.regex import *
@@ -145,5 +147,22 @@ class TextRule(LexerRule):
         return Token(
             type=TokenType.TEXT,
             value=line.text,
+            span=line_span(line),
+        )
+        
+class PlanningRule(LexerRule):
+    def match(self, line: SourceLine) -> Token | None:
+
+        if not PLANNING_RE.match(line.text):
+            return None
+
+        entries = {
+            m.group("key"): m.group("value")
+            for m in PLANNING_ENTRY_RE.finditer(line.text)
+        }
+
+        return Token(
+            type=TokenType.PLANNING,
+            value=PlanningData(entries=entries),
             span=line_span(line),
         )

@@ -42,6 +42,32 @@ HEADLINE_RE: Pattern[str] = re.compile(
     re.VERBOSE,
 )
 
+# Planning line (validação da linha inteira — já existe)
+PLANNING_RE: Pattern[str] = re.compile(
+    r"""
+    ^
+    (?:
+        (?:SCHEDULED|DEADLINE|CLOSED):
+        \s*
+        <[^>]+>
+        \s*
+    )+
+    $
+    """,
+    re.VERBOSE,
+)
+
+# Planning entry (extração de cada par key/value dentro da linha)
+PLANNING_ENTRY_RE: Pattern[str] = re.compile(
+    r"""
+    (?P<key>SCHEDULED|DEADLINE|CLOSED)
+    :
+    \s*
+    (?P<value><[^>]+>)
+    """,
+    re.VERBOSE,
+)
+
 # Drawers
 DRAWER_BEGIN_RE: Pattern[str] = re.compile(
     r"""

@@ -1,10 +1,15 @@
 """parser/ast.py
+
 Árvore de Sintaxe Abstrata (AST) para documentos Org.
-Além de armazenar dados, fornecemos operações de navegação, consulta e inspeção que serão utilizadas pelos Visitors, TaskExtractor e Synchronizer.
+
+A AST representa um documento Org de forma estruturada e independente de sua
+representação textual. Ela fornece operações de navegação, consulta e
+modificação que serão utilizadas pelo Parser, Writer, Visitors,
+TaskExtractor e Synchronizer.
 
 @author: n-rosenthal
-@version: 0.2
-@date: 2026-07-27
+@version: 0.4
+@date: 2026-08-05
 """
 
 from __future__ import annotations
@@ -13,20 +18,88 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Generator
 
+
+# ===========================================================================
+# Drawer
+# ===========================================================================
+
 @dataclass(slots=True)
-class OrgProperty:
-    key: str
-    value: str
+class OrgDrawer:
+    """
+    Representa um drawer arbitrário do Org-mode.
+
+    Exemplos::
+
+        :PROPERTIES:
+        :ID: 123
+        :CUSTOM_ID: parser
+        :END:
+
+        :LOGBOOK:
+        CLOCK: ...
+        :END:
+
+        :RESULTS:
+        ...
+        :END:
+    """
+
+    name: str
+
+    #
+    # Drawers estruturados (ex.: PROPERTIES)
+    #
+    metadata: dict[str, str] = field(default_factory=dict)
+
+    #
+    # Conteúdo textual (LOGBOOK, RESULTS, CUSTOM...)
+    #
+    content: list[str] = field(default_factory=list)
+
+    @property
+    def is_structured(self) -> bool:
+        return bool(self.metadata)
+
+    @property
+    def is_empty(self) -> bool:
+        return not self.metadata and not self.content
+
+    def __repr__(self) -> str:
+        return (
+            f"OrgDrawer("
+            f"name={self.name!r}, "
+            f"metadata={len(self.metadata)}, "
+            f"content={len(self.content)})"
+        )
+    
+    def serialize(self) -> list[str]:
+        lines = [f":{self.name}:"]
+
+        if self.metadata:
+
+            for key, value in self.metadata.items():
+                lines.append(f":{key}: {value}")
+
+        else:
+
+            lines.extend(self.content)
+
+        lines.append(":END:")
+
+        return lines
 
 
-@dataclass(slots=True)
-class OrgLogEntry:
-    raw: str
-
-
+# ===========================================================================
+# Headline
+# ===========================================================================
 
 @dataclass(slots=True)
 class OrgHeadline:
+
+    # ------------------------------------------------------------------
+    # Structural information
+    # ------------------------------------------------------------------
+
     level: int
     keyword: str | None
     priority: str | None
@@ -35,11 +108,9 @@ class OrgHeadline:
 
     tags: list[str] = field(default_factory=list)
 
-    properties: dict[str, str] = field(default_factory=dict)
-
     planning: dict[str, str] = field(default_factory=dict)
 
-    logbook: list[OrgLogEntry] = field(default_factory=list)
+    drawers: list[OrgDrawer] = field(default_factory=list)
 
     body: list[str] = field(default_factory=list)
 
@@ -49,14 +120,72 @@ class OrgHeadline:
 
     line_begin: int = 0
     line_end: int = 0
-    
+
+    # ------------------------------------------------------------------
+    # Drawer API
+    # ------------------------------------------------------------------
+
+    def drawer(
+        self,
+        name: str,
+    ) -> OrgDrawer | None:
+
+        name = name.upper()
+
+        for drawer in self.drawers:
+            if drawer.name.upper() == name:
+                return drawer
+
+        return None
+
+    def has_drawer(self, name: str) -> bool:
+        return self.drawer(name) is not None
+
+    def ensure_drawer(self, name: str) -> OrgDrawer:
+        """
+        Obtém um drawer existente ou cria um novo.
+        """
+
+        drawer = self.drawer(name)
+
+        if drawer is None:
+            drawer = OrgDrawer(name=name.upper())
+            self.drawers.append(drawer)
+
+        return drawer
+
+    def remove_drawer(self, name: str) -> None:
+        """
+        Remove um drawer pelo nome.
+        """
+
+        name = name.upper()
+
+        self.drawers[:] = [
+            drawer
+            for drawer in self.drawers
+            if drawer.name.upper() != name
+        ]
+
     # ------------------------------------------------------------------
     # Convenience properties
     # ------------------------------------------------------------------
 
     @property
+    def properties(self) -> dict[str, str]:
+        drawer = self.drawer("PROPERTIES")
+
+        if drawer is None:
+            return {}
+
+        return drawer.metadata
+
+    @property
+    def logbook(self) -> OrgDrawer | None:
+        return self.drawer("LOGBOOK")
+
+    @property
     def id(self) -> str | None:
-        """Retorna o ID Org (:ID:)."""
         return self.properties.get("ID")
 
     @property
@@ -77,11 +206,11 @@ class OrgHeadline:
 
     @property
     def is_leaf(self) -> bool:
-        return len(self.children) == 0
+        return not self.children
 
     @property
     def depth(self) -> int:
-        """Profundidade na árvore (raiz = 0)."""
+
         depth = 0
 
         node = self.parent
@@ -94,25 +223,18 @@ class OrgHeadline:
 
     @property
     def path(self) -> tuple[str, ...]:
-        """
-        Caminho desde a raiz até esta headline.
 
-        Exemplo:
-
-            ("Projeto", "Parser", "Lexer")
-        """
-
-        result: list[str] = []
+        path: list[str] = []
 
         node: OrgHeadline | None = self
 
         while node is not None:
-            result.append(node.title)
+            path.append(node.title)
             node = node.parent
 
-        result.reverse()
+        path.reverse()
 
-        return tuple(result)
+        return tuple(path)
 
     # ------------------------------------------------------------------
     # Navigation
@@ -121,14 +243,6 @@ class OrgHeadline:
     def walk(self) -> Generator["OrgHeadline", None, None]:
         """
         Percorre a subárvore em pré-ordem.
-
-        self
-          ↓
-        filho 1
-          ↓
-        netos
-          ↓
-        filho 2
         """
 
         yield self
@@ -137,7 +251,6 @@ class OrgHeadline:
             yield from child.walk()
 
     def ancestors(self) -> Generator["OrgHeadline", None, None]:
-        """Itera sobre os ancestrais."""
 
         node = self.parent
 
@@ -146,7 +259,6 @@ class OrgHeadline:
             node = node.parent
 
     def descendants(self) -> Generator["OrgHeadline", None, None]:
-        """Itera apenas sobre os descendentes."""
 
         for child in self.children:
             yield child
@@ -156,7 +268,10 @@ class OrgHeadline:
     # Search
     # ------------------------------------------------------------------
 
-    def find_title(self, title: str) -> "OrgHeadline | None":
+    def find_title(
+        self,
+        title: str,
+    ) -> "OrgHeadline | None":
 
         for node in self.walk():
             if node.title == title:
@@ -164,7 +279,10 @@ class OrgHeadline:
 
         return None
 
-    def find_id(self, id_: str) -> "OrgHeadline | None":
+    def find_id(
+        self,
+        id_: str,
+    ) -> "OrgHeadline | None":
 
         for node in self.walk():
             if node.id == id_:
@@ -172,7 +290,10 @@ class OrgHeadline:
 
         return None
 
-    def find_tag(self, tag: str) -> list["OrgHeadline"]:
+    def find_tag(
+        self,
+        tag: str,
+    ) -> list["OrgHeadline"]:
 
         return [
             node
@@ -181,16 +302,19 @@ class OrgHeadline:
         ]
 
     # ------------------------------------------------------------------
-    # Pretty printing
+    # Pretty printer
     # ------------------------------------------------------------------
 
-    def dump(self, indent: int = 0) -> str:
+    def dump(
+        self,
+        indent: int = 0,
+    ) -> str:
 
         prefix = "  " * indent
 
-        stars = "*" * self.level
-
-        parts = [stars]
+        parts = [
+            "*" * self.level
+        ]
 
         if self.keyword:
             parts.append(self.keyword)
@@ -209,25 +333,50 @@ class OrgHeadline:
             prefix + " ".join(parts)
         ]
 
-        if self.properties:
+        #
+        # Planning
+        #
+        for key, value in self.planning.items():
+            lines.append(
+                prefix + f"{key}: {value}"
+            )
 
-            lines.append(prefix + "  :PROPERTIES:")
+        #
+        # Drawers
+        #
+        for drawer in self.drawers:
 
-            for key, value in self.properties.items():
-                lines.append(
-                    prefix +
-                    f"  :{key}: {value}"
-                )
+            lines.append(
+                prefix + f":{drawer.name}:"
+            )
 
-            lines.append(prefix + "  :END:")
+            if drawer.metadata:
 
+                for key, value in drawer.metadata.items():
+                    lines.append(
+                        prefix + f":{key}: {value}"
+                    )
+
+            else:
+
+                for line in drawer.content:
+                    lines.append(prefix + line)
+
+            lines.append(prefix + ":END:")
+
+        #
+        # Body
+        #
         if self.body:
 
             lines.append("")
 
             for line in self.body:
-                lines.append(prefix + "  " + line)
+                lines.append(prefix + line)
 
+        #
+        # Children
+        #
         for child in self.children:
 
             lines.append("")
@@ -247,13 +396,13 @@ class OrgHeadline:
         )
 
 
-
-# ---------------------------------------------------------------------------
+# ===========================================================================
 # Document
-# ---------------------------------------------------------------------------
+# ===========================================================================
 
 @dataclass(slots=True)
 class OrgDocument:
+
     path: Path
 
     metadata: dict[str, str] = field(default_factory=dict)
@@ -265,7 +414,6 @@ class OrgDocument:
     # ------------------------------------------------------------------
 
     def walk(self) -> Generator[OrgHeadline, None, None]:
-        """Percorre todas as headlines do documento."""
 
         for headline in self.headlines:
             yield from headline.walk()
@@ -276,34 +424,34 @@ class OrgDocument:
 
     def find_id(self, id_: str) -> OrgHeadline | None:
 
-        for headline in self.walk():
-            if headline.id == id_:
-                return headline
+        for node in self.walk():
+            if node.id == id_:
+                return node
 
         return None
 
     def find_title(self, title: str) -> OrgHeadline | None:
 
-        for headline in self.walk():
-            if headline.title == title:
-                return headline
+        for node in self.walk():
+            if node.title == title:
+                return node
 
         return None
 
     def find_tag(self, tag: str) -> list[OrgHeadline]:
 
         return [
-            headline
-            for headline in self.walk()
-            if tag in headline.tags
+            node
+            for node in self.walk()
+            if tag in node.tags
         ]
 
     def find_keyword(self, keyword: str) -> list[OrgHeadline]:
 
         return [
-            headline
-            for headline in self.walk()
-            if headline.keyword == keyword
+            node
+            for node in self.walk()
+            if node.keyword == keyword
         ]
 
     # ------------------------------------------------------------------
@@ -317,14 +465,17 @@ class OrgDocument:
         for key, value in self.metadata.items():
             lines.append(f"#+{key}: {value}")
 
-        if self.metadata:
+        if self.metadata and self.headlines:
             lines.append("")
 
-        for headline in self.headlines:
+        for i, headline in enumerate(self.headlines):
+
             lines.append(headline.dump())
-            lines.append("")
 
-        return "\n".join(lines).rstrip()
+            if i != len(self.headlines) - 1:
+                lines.append("")
+
+        return "\n".join(lines)
 
     # ------------------------------------------------------------------
 
@@ -342,3 +493,12 @@ class OrgDocument:
             f"headlines={len(self.headlines)}, "
             f"nodes={len(self)})"
         )
+
+
+type OrgElement = OrgDocument | OrgHeadline | OrgDrawer
+"""`OrgElement` type:
+An `OrgElement` is
+    an `OrgDocument`, or
+    an `OrgHeadline`, or
+    an `OrgDrawer`.
+"""
