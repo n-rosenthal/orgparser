@@ -1,11 +1,18 @@
-"""parser/writer.py"""
+"""parser/writer.py
+
+Serializa uma AST Org novamente para o formato org-mode.
+"""
 
 from __future__ import annotations
+
+__author__  = "n-rosenthal"
+__version__ = "0.2"
+__date__    = "2026-08-06"
 
 from pathlib import Path
 from abc import ABC, abstractmethod
 
-from parser.ast import OrgDocument, OrgHeadline, OrgDrawer, OrgElement
+from parser.ast import OrgDocument, OrgHeadline
 
 class Writer:
     """
@@ -144,3 +151,22 @@ class Writer:
 
         return lines
     
+
+class Printer(ABC):
+    """
+    Serializa uma AST Org para o formato Org e imprime no console.
+    """
+
+    @classmethod
+    def format(
+        cls,
+        node:       OrgDocument | OrgHeadline,
+        separator:  str = "\n",
+    ) -> str:
+        return separator.join(Writer().write(node).splitlines())
+    
+def as_str(
+    node:       OrgDocument | OrgHeadline,
+    separator:  str = "\n",
+) -> str:
+    return Printer.format(node, separator)
