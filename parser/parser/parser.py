@@ -3,7 +3,9 @@
 Parser para transformar uma sequência de Tokens em uma AST (OrgDocument).
 """
 
-from __future__ import annotations
+__author__  = "n-rosenthal"
+__version__ = "0.2"
+__date__    = "2026-08-06"
 
 from pathlib import Path
 
@@ -34,13 +36,20 @@ class Parser:
             path=path or Path("<memory>")
         )
 
-        # Pilha de headlines abertas
+        #
+        # Pilha de headlines abertas.
+        #
         self.stack: list[OrgHeadline] = []
 
-        # Headline atual
+        #
+        # Headline corrente.
+        #
         self.current: OrgHeadline | None = None
 
+    # ------------------------------------------------------------------
     # Factories
+    # ------------------------------------------------------------------
+
     @classmethod
     def from_tokens(
         cls,
@@ -52,7 +61,10 @@ class Parser:
             path,
         )
 
+    # ------------------------------------------------------------------
     # Helpers
+    # ------------------------------------------------------------------
+
     @property
     def current_headline(self) -> OrgHeadline:
 
@@ -62,9 +74,12 @@ class Parser:
             )
 
         return self.current
-    
+
+    # ------------------------------------------------------------------
     # Entry point
-    def parse(self, strict_mode: bool = False) -> OrgDocument:
+    # ------------------------------------------------------------------
+
+    def parse(self) -> OrgDocument:
 
         while not self.stream.eof():
 
@@ -80,7 +95,7 @@ class Parser:
 
                 case TokenType.HEADLINE:
                     self.parse_headline()
-                    
+
                 case TokenType.PLANNING:
                     self.parse_planning()
 
@@ -91,9 +106,13 @@ class Parser:
                     self.parse_text()
 
                 case _:
-                    if strict_mode:
-                        raise ParserError(f"Token inesperado: {token.type} @ linha {token.span.line}")
-                    self.stream.next()
+                    #   Tokens ainda não modelados na AST (BLOCK_*,
+                    #   LIST_ITEM, TABLE_ROW) são preservados como texto
+                    #   bruto no corpo corrente, em vez de descartados
+                    #   silenciosamente. Isso evita perda de conteúdo em
+                    #   roundtrips até que a AST ganhe suporte nativo a
+                    #   esses elementos.
+                    self.parse_unmodeled()
 
         #
         # Fecha todas as headlines restantes.
@@ -189,6 +208,7 @@ class Parser:
         self.current = headline
 
     # ------------------------------------------------------------------
+
     def parse_planning(self) -> None:
 
         if self.current is None:
@@ -201,8 +221,9 @@ class Parser:
         )
 
         self.current.planning.update(token.value.entries)
-        
+
     # ------------------------------------------------------------------
+
     def parse_drawer(self) -> None:
 
         if self.current is None:
@@ -285,3 +306,54 @@ class Parser:
         self.current.body.append(
             token.value
         )
+
+    # ------------------------------------------------------------------
+
+    def parse_unmodeled(self) -> None:
+        """
+        Trata tokens ainda sem representação própria na AST (blocos,
+        itens de lista, linhas de tabela): consome o token e, se houver
+        uma headline corrente, anexa sua representação textual ao corpo,
+        para não perder informação em um roundtrip.
+        """
+
+        token = self.stream.next()
+
+        if self.current is None:
+            return
+
+        text = self._render_unmodeled(token)
+
+        if text is not None:
+            self.current.body.append(text)
+
+    @staticmethod
+    def _render_unmodeled(token) -> str | None:
+
+        value = token.value
+
+        if value is None:
+            return None
+
+        #   BlockData
+        if hasattr(value, "name") and hasattr(value, "arguments"):
+            prefix = "#+BEGIN_" if token.type is TokenType.BLOCK_BEGIN else "#+END_"
+            suffix = f" {value.arguments}".rstrip() if getattr(value, "arguments", "") else ""
+            return f"{prefix}{value.name}{suffix}"
+
+        if token.type is TokenType.BLOCK_END and hasattr(value, "name"):
+            return f"#+END_{value.name}"
+
+        #   ListItemData
+        if hasattr(value, "bullet") and hasattr(value, "content"):
+            checkbox = f"[{value.checkbox}] " if value.checkbox else ""
+            indent = " " * value.indent
+            return f"{indent}{value.bullet} {checkbox}{value.content}"
+
+        #   TableRowData
+        if hasattr(value, "cells"):
+            if value.is_separator:
+                return value.raw or ("|" + "-" * 3 + "|")
+            return "| " + " | ".join(value.cells) + " |"
+
+        return str(value)
