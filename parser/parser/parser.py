@@ -226,11 +226,6 @@ class Parser:
 
     def parse_drawer(self) -> None:
 
-        if self.current is None:
-            raise ParserError(
-                "Drawer outside a headline."
-            )
-
         begin = self.stream.expect(
             TokenType.DRAWER_BEGIN
         )
@@ -278,6 +273,15 @@ class Parser:
         self.stream.expect(
             TokenType.DRAWER_END
         )
+
+        #
+        # Drawer em nível de documento (antes da primeira headline) —
+        # ex.: as propriedades de arquivo `:PROPERTIES:` — é anexado ao
+        # documento, em vez de levantar erro.
+        #
+        if self.current is None:
+            self.document.drawers.append(drawer)
+            return
 
         self.current.drawers.append(
             drawer

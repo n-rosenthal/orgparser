@@ -1,25 +1,45 @@
 """services/OrgScanner.py
 
 scan org-mode files and apply =actions= over them.
-
-@date: 2026-08-05
 """
 
-__version__ = "0.2"
+__version__ = "0.3"
 __author__  = "n-rosenthal"
-
+__date__    = "2026-08-06"
 
 from dataclasses import dataclass
 from enum import Enum, auto
 from pathlib import Path
 
-from parser.ast import OrgElement, OrgDocument
+from parser.ast import (
+    OrgElement, OrgDocument, OrgHeadline, OrgDrawer,
+)
 from parser.parser.parser import Parser
 from parser.lexer.token import Token
 from parser.lexer.token_type import TokenType
 from parser.lexer.lexer import Lexer
 from parser.lexer.scanner import Scanner, SourceLine
 
+def get_headlines(document: OrgDocument) -> list[OrgHeadline]:
+    """
+    Retorna uma lista de todos os elementos `OrgHeadline` em um documento.
+    """
+    headlines: list[OrgHeadline] = []
+    for element in document.walk():
+        if isinstance(element, OrgHeadline):
+            headlines.append(element)
+    return headlines
+
+def get_drawers(document: OrgDocument) -> list[OrgDrawer]:
+    """
+    Retorna uma lista de todos os elementos `OrgDrawer` em um documento,
+    incluindo os drawers em nível de documento.
+    """
+    drawers: list[OrgDrawer] = list(document.drawers)
+
+    for headline in document.walk():
+        drawers.extend(headline.drawers)
+    return drawers
 
 class OrgScanner:
     """
@@ -39,6 +59,26 @@ class OrgScanner:
             if item.is_file():
                 files.append(item)
         return files
+    
+    @classmethod
+    def headlines(cls, file: Path) -> list[OrgHeadline]:
+        """
+        Retorna uma lista de todos os elementos `OrgHeadline` em um arquivo org-mode.
+        """
+        source: list[SourceLine] = list(Scanner.from_file(file))
+        tokens: list[Token]      = list(Lexer.tokenize(source))
+        document: OrgDocument    = Parser.from_tokens(tokens, path=file).parse()
+        return get_headlines(document)
+    
+    @classmethod
+    def drawers(cls, file: Path) -> list[OrgDrawer]:
+        """
+        Retorna uma lista de todos os elementos `OrgDrawer` em um arquivo org-mode.
+        """
+        source: list[SourceLine] = list(Scanner.from_file(file))
+        tokens: list[Token]      = list(Lexer.tokenize(source))
+        document: OrgDocument    = Parser.from_tokens(tokens, path=file).parse()
+        return get_drawers(document)
 
 
 class JobType(Enum):

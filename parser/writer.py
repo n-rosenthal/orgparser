@@ -66,12 +66,18 @@ class Writer:
         lines: list[str] = []
 
         #
+        # Document-level drawers (before first headline)
+        #
+        for drawer in document.drawers:
+            lines.extend(drawer.serialize())
+
+        #
         # Document metadata
         #
         for key, value in document.metadata.items():
             lines.append(f"#+{key}: {value}")
 
-        if document.metadata and document.headlines:
+        if (document.drawers or document.metadata) and document.headlines:
             lines.append("")
 
         #

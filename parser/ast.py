@@ -407,7 +407,46 @@ class OrgDocument:
 
     metadata: dict[str, str] = field(default_factory=dict)
 
+    #
+    # Drawers em nível de documento (antes da primeira headline),
+    # ex.: as propriedades de arquivo `:PROPERTIES:`.
+    #
+    drawers: list[OrgDrawer] = field(default_factory=list)
+
     headlines: list[OrgHeadline] = field(default_factory=list)
+
+    # ------------------------------------------------------------------
+    # Drawer API
+    # ------------------------------------------------------------------
+
+    def drawer(
+        self,
+        name: str,
+    ) -> OrgDrawer | None:
+
+        name = name.upper()
+
+        for drawer in self.drawers:
+            if drawer.name.upper() == name:
+                return drawer
+
+        return None
+
+    def has_drawer(self, name: str) -> bool:
+        return self.drawer(name) is not None
+
+    def ensure_drawer(self, name: str) -> OrgDrawer:
+        """
+        Obtém um drawer em nível de documento ou cria um novo.
+        """
+
+        drawer = self.drawer(name)
+
+        if drawer is None:
+            drawer = OrgDrawer(name=name.upper())
+            self.drawers.append(drawer)
+
+        return drawer
 
     # ------------------------------------------------------------------
     # Traversal
@@ -462,10 +501,17 @@ class OrgDocument:
 
         lines: list[str] = []
 
+        #
+        # Drawers em nível de documento
+        # (reproduzidos antes de qualquer conteúdo).
+        #
+        for drawer in self.drawers:
+            lines.extend(drawer.serialize())
+
         for key, value in self.metadata.items():
             lines.append(f"#+{key}: {value}")
 
-        if self.metadata and self.headlines:
+        if (self.drawers or self.metadata) and self.headlines:
             lines.append("")
 
         for i, headline in enumerate(self.headlines):

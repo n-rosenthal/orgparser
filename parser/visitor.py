@@ -32,6 +32,9 @@ class OrgVisitor:
         raise TypeError(type(node))
 
     def visit_OrgDocument(self, document: OrgDocument):
+        for drawer in document.drawers:
+            self.visit_OrgDrawer(drawer)
+
         for headline in document.headlines:
             self.visit(headline)
 
