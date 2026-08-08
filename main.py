@@ -15,7 +15,7 @@ from __future__ import annotations
 
 __author__  = 'n-rosenthal'
 __version__ = '0.2'
-__date__    = '2026-08-06'
+__date__    = '2026-08-06'm ,,k
 
 import argparse
 import logging
