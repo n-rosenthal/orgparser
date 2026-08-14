@@ -1,0 +1,31 @@
+* ~orgparser~
+:PROPERTIES:
+:TID: 20260814185244
+:END:
+pequeno /parser/ para documentos ~.org~ com funcionalidades /orientadas para meus estudos pessoais/ (/journalling/, gerenciamento de sistemas de conhecimento pessoal, /embeddings/ e busca semântica, métodos orientados à grafos /etc/).
+
+** execução
+:PROPERTIES:
+:TID: 20260814185421
+:END:
+
+** demonstração
+:PROPERTIES:
+:TID: 20260814185550
+:END:
+*** configuração
+:PROPERTIES:
+:TID: 20260814185551
+:END:
+#+name: readme-demo--session-config
+#+begin_src python :results output :session? ...
+TODO...
+
+from parser.ast import ( OrgElement, OrgDocument, OrgHeadline, OrgDrawer )
+from parser.
+#+end_src
+
+*** lendo um arquivo ~.org~
+:PROPERTIES:
+:TID: 20260814185552
+:END:

@@ -5,14 +5,15 @@ Exceções levantadas pelo pipeline de lexing/scanning.
 
 from __future__ import annotations
 
+__author__   = 'n-rosenthal'
+__version__  = '0.2'
+__date__     = '2026-08-14'
 
-class IllegalFileException(Exception):
-    """Levantada quando um arquivo-fonte não pode ser lido ou é inválido."""
+from pathlib import Path
 
-    def __init__(self, file: str, message: str):
-        self.file = file
-        self.message = message
-        super().__init__(message)
-
-    def __str__(self) -> str:
-        return self.message
+class LexerException(Exception):
+    """Classe base para tipos exceção do módulo ~parser.lexer~"""
+    def __init__(self, file: str | Path, line: int, msg: str):
+        self.file = Path(file)
+        self.line = line
+        self.msg = msg
